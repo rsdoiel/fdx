@@ -3,6 +3,7 @@
 <head>
     <title>fdx</title>
     <link rel="stylesheet" href="/css/site.css">
+    <link rel="alternate" type="text/markdown" href="index.md">
 </head>
 <body>
 <a href="#main-content" class="visually-hidden">skip to main content</a>
@@ -10,6 +11,7 @@
 <ul>
     <li><a href="index.html">Home</a></li>
     <li><a href="LICENSE">LICENSE</a></li>
+    <li><a href="CHANGES.html">Changes</a></li>
     <li><a href="INSTALL.html">INSTALL</a></li>
     <li><a href="user-manual.html">User Manual</a></li>
     <li><a href="about.html">About</a></li>
@@ -74,7 +76,7 @@ href="INSTALL.html">INSTALL.md</a>, which also covers installing from
 source. To use the package in a Go program:</p>
 <pre class="shell"><code>go get github.com/rsdoiel/fdx</code></pre>
 <h2 id="build-and-test">Build and test</h2>
-<p>You need Go 1.27.3 or later. Pandoc and GNU Make are only needed for
+<p>You need Go 1.27.4 or later. Pandoc and GNU Make are only needed for
 the man pages and the website, and <code>cmt</code> (CMTools) only to
 regenerate <code>version.go</code>, <code>about.md</code> and
 <code>CITATION.cff</code> from <code>codemeta.json</code>.</p>
@@ -83,7 +85,7 @@ make test     # go test ./...
 make check    # gofmt -l and go vet; rewrites nothing</code></pre>
 </section>
 <footer>
-<p>fdx</p>
+<p>fdx. This page is also published as <a href="index.md">Markdown</a>.</p>
 </footer>
 </body>
 </html>

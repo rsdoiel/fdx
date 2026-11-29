@@ -2,8 +2,27 @@
 
 Reconstructed for v1.0.3 and v1.0.4 from the tags and the git history; maintained going forward.
 
-## Unreleased
+## v1.0.6 — 2026-11-28
 
+### Changed
+
+- **The documentation website is published for the Markdown web**, as opml, cmarkfind and cmarkbrowser are. `website.mak` lists the
+  pages by name (`PAGE_ORDER`) and builds an HTML page beside each Markdown page with a `<link rel="alternate"
+  type="text/markdown">` to its Markdown, `index.md` (a copy of `README.md`, the page a BonBon browser asks for) and
+  `/.well-known/toc.opml`, written by the new `toc.bash`; `.nojekyll` keeps GitHub Pages from hiding it. The manual pages and
+  the install notes start with YAML front matter so each has a distinct title in the table of contents, and the help text of
+  the two programs starts with the same YAML (it started with a pandoc `%` title block that a CommonMark reader shows as
+  text); `-help` output changes accordingly. `links-to-html.lua` rewrites only links to the site's own pages. Links inside the
+  Markdown pages are `.md` links (`user-manual.md` linked to `.html` pages; `testdata.md` linked to `fountain.io` as a relative
+  path). `site_test.go` keeps it so.
+- Go 1.27.4 is the minimum version (was 1.27.3): the release is built with 1.27.4, and `check-go-version` requires the minimum to be the highest Go the release is built with.
+- **A paragraph's text runs make one line** (pull request #3, Dimitris Apostolou). Final Draft starts a new `<Text>` run wherever
+  the style changes, and some files carry one run per word. `Paragraph.String` wrote each run on its own line, so a character
+  `<Text>The </Text><Text>Narrator</Text><Text> (V.O.)</Text>` became `THE \nNARRATOR\n (V.O.)` and Fountain no longer read a
+  character (scripttool issue 3); action and dialogue broke up the same way. The runs are now joined first and the Type's rules
+  (upper case, the `#NUMBER#` after a heading, parentheses, `~`, `> <`) are applied to the line once. A one-run paragraph renders
+  as before. On a 333-paragraph file with one run per word, `fdx2txt` output now reads back with the source's characters and
+  dialogue. New tests in `string_test.go`.
 - `release.bash` and `release.ps1` resume an interrupted draft release (workspace DR-0013, proposed): run the script again and it
   uploads only the files the draft does not already hold, replacing one whose SHA-256 differs. A published release, or a draft
   for another commit, still stops it. `release.ps1` also takes the DR-0012 flow (no "prep" commit or push, a committed-and-pushed

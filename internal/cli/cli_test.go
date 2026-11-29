@@ -95,7 +95,7 @@ func TestHelpLicenseVersion(t *testing.T) {
 		run  program
 	}{{"fdx2txt", fdx2txt}, {"txt2fdx", txt2fdx}} {
 		help, _, code := call(f.run, f.name, "", "-quiet", "-h")
-		if code != ExitOK || !strings.HasPrefix(help, "%"+f.name+"(1) user manual") || strings.Contains(help, "{app_name}") {
+		if code != ExitOK || !strings.HasPrefix(help, "---\ntitle: "+f.name+"\nsection: 1\n") || strings.Contains(help, "{app_name}") {
 			t.Errorf("%s -h: exit %d, starts %.40q", f.name, code, help)
 		}
 		lic, _, code := call(f.run, f.name, "", "-license")

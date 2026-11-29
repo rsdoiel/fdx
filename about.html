@@ -3,6 +3,7 @@
 <head>
     <title>fdx</title>
     <link rel="stylesheet" href="/css/site.css">
+    <link rel="alternate" type="text/markdown" href="about.md">
 </head>
 <body>
 <a href="#main-content" class="visually-hidden">skip to main content</a>
@@ -10,6 +11,7 @@
 <ul>
     <li><a href="index.html">Home</a></li>
     <li><a href="LICENSE">LICENSE</a></li>
+    <li><a href="CHANGES.html">Changes</a></li>
     <li><a href="INSTALL.html">INSTALL</a></li>
     <li><a href="user-manual.html">User Manual</a></li>
     <li><a href="about.html">About</a></li>
@@ -18,18 +20,16 @@
 </nav>
 <section id="main-content">
 <h1 id="about-this-software">About this software</h1>
-<h2 id="fdx-1.0.5">fdx 1.0.5</h2>
-<p>A tooling and command line release; the package API is unchanged.
-fdx2txt and txt2fdx follow the workspace conventions: exit codes 2 (bad
-command line, including a surplus argument, which used to be ignored),
-65 (not an fdx file), 66 (missing input), 73, 74 and 77 instead of 1 for
-every failure; -h, -l and -v beside the long options; input and output
-may be given as arguments; a failed run no longer creates or empties the
-output file. A script that tested for exit status 1 must test for
-non-zero. The licence is AGPL-3.0-or-later throughout: the source
-headers still carried the BSD text that LICENSE replaced in v1.0.3.
-Every exported symbol has a documentation block. Requires fountain
-v1.0.4. See CHANGES.md.</p>
+<h2 id="fdx-1.0.6">fdx 1.0.6</h2>
+<p>A maintenance and bug-fix release; the package API is unchanged.
+Paragraph.String joins a paragraph’s text runs into one line, so a Final
+Draft file that carries one run per word (or one per style change) no
+longer reads back as broken characters and dialogue in Fountain (pull
+request #3). release.bash and release.ps1 resume an interrupted draft
+release (workspace DR-0013). The documentation website is published for
+the Markdown web: index.md, /.well-known/toc.opml and a Markdown
+alternate link on each page. The help text of fdx2txt and txt2fdx starts
+with YAML front matter. Go 1.27.4 is the minimum version.</p>
 <h2 id="authors">Authors</h2>
 <ul>
 <li><a href="https://orcid.org/0000-0003-0900-6903">R. S. Doiel</a></li>
@@ -50,11 +50,11 @@ Tracker</a></li>
 </ul>
 <h2 id="programming-languages">Programming languages</h2>
 <ul>
-<li>Go &gt;= 1.27.3</li>
+<li>Go &gt;= 1.27.4</li>
 </ul>
 <h2 id="software-requirements">Software Requirements</h2>
 <ul>
-<li>Go &gt;= 1.27.3</li>
+<li>Go &gt;= 1.27.4</li>
 <li>github.com/rsdoiel/fountain &gt;= 1.0.4</li>
 <li>gopkg.in/yaml.v3 &gt;= 3.0.1</li>
 </ul>
@@ -66,7 +66,7 @@ Tracker</a></li>
 </ul>
 </section>
 <footer>
-<p>fdx</p>
+<p>fdx. This page is also published as <a href="about.md">Markdown</a>.</p>
 </footer>
 </body>
 </html>

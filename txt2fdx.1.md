@@ -1,6 +1,11 @@
-%txt2fdx(1) user manual | version 1.0.5 58deef0
-% R. S. Doiel
-% 2026-11-18
+---
+title: txt2fdx
+section: 1
+header: user manual
+footer: version 1.0.6 9c7595a
+date: 2026-11-28
+author: R. S. Doiel
+---
 
 # NAME
 

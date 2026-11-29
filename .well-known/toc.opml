@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+	<head>
+		<title>fdx</title>
+		<dateModified>Wed, 18 Nov 2026 15:59:41 -0800</dateModified>
+	</head>
+	<body>
+		<outline text="Pages">
+			<outline text="fdx" url="https://rsdoiel.github.io/fdx/index.md"></outline>
+			<outline text="fdx user manual" url="https://rsdoiel.github.io/fdx/user-manual.md"></outline>
+			<outline text="fdx2txt(1)" url="https://rsdoiel.github.io/fdx/fdx2txt.1.md"></outline>
+			<outline text="txt2fdx(1)" url="https://rsdoiel.github.io/fdx/txt2fdx.1.md"></outline>
+			<outline text="About the test data" url="https://rsdoiel.github.io/fdx/testdata.md"></outline>
+			<outline text="Installation for development of fdx" url="https://rsdoiel.github.io/fdx/INSTALL.md"></outline>
+			<outline text="Installing an unsigned executable on macOS" url="https://rsdoiel.github.io/fdx/INSTALL_NOTES_macOS.md"></outline>
+			<outline text="Installing an unsigned executable on Windows" url="https://rsdoiel.github.io/fdx/INSTALL_NOTES_Windows.md"></outline>
+			<outline text="Changes" url="https://rsdoiel.github.io/fdx/CHANGES.md"></outline>
+			<outline text="About fdx" url="https://rsdoiel.github.io/fdx/about.md"></outline>
+		</outline>
+	</body>
+</opml>

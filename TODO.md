@@ -3,7 +3,7 @@
 
 ## Bugs
 
-- [ ] I have stale BSD license information in my source code. Need to make sure everthing is switch to AGPL-3.0 or better.
+- [x] Stale BSD licence text in source: none left (fdx v1.0.5 replaced it; checked 2026-11-28).
 
 ## Next
 

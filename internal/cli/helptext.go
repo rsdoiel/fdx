@@ -7,9 +7,14 @@ package cli
  * Example:
  *   fmt.Println(fdx.FmtHelp(cli.Fdx2txtHelpText, "fdx2txt", fdx.Version, fdx.ReleaseDate, fdx.ReleaseHash))
  */
-const Fdx2txtHelpText = `%{app_name}(1) user manual | version {version} {release_hash}
-% R. S. Doiel
-% {release_date}
+const Fdx2txtHelpText = `---
+title: {app_name}
+section: 1
+header: user manual
+footer: version {version} {release_hash}
+date: {release_date}
+author: R. S. Doiel
+---
 
 # NAME
 
@@ -89,9 +94,14 @@ Or alternatively
  * Example:
  *   fmt.Println(fdx.FmtHelp(cli.Txt2fdxHelpText, "txt2fdx", fdx.Version, fdx.ReleaseDate, fdx.ReleaseHash))
  */
-const Txt2fdxHelpText = `%{app_name}(1) user manual | version {version} {release_hash}
-% R. S. Doiel
-% {release_date}
+const Txt2fdxHelpText = `---
+title: {app_name}
+section: 1
+header: user manual
+footer: version {version} {release_hash}
+date: {release_date}
+author: R. S. Doiel
+---
 
 # NAME
 

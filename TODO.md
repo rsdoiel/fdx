@@ -3,6 +3,8 @@
 
 ## Bugs
 
+- [ ] I have stale BSD license information in my source code. Need to make sure everthing is switch to AGPL-3.0 or better.
+
 ## Next
 
 - [X] Remove dependency on caltechlibrary/cli

@@ -836,7 +836,7 @@ func (text *Text) String() string {
 	return ""
 }
 
-/** String (of Paragraph) returns one paragraph as Fountain text, with the trailing blank line its Type needs. A scene heading with a Number ends in #NUMBER#, a centered paragraph is wrapped in > <, and a page break prefixes ===. A nil Paragraph returns "".
+/** String (of Paragraph) returns one paragraph as Fountain text, with the trailing blank line its Type needs. The paragraph's text runs (one per change of style) make one line; the Type's rules apply to that whole line. A scene heading with a Number ends in #NUMBER#, a centered paragraph is wrapped in > <, and a page break prefixes ===. A nil Paragraph returns "".
  *
  * Returns:
  *   string — the paragraph as Fountain text
@@ -850,12 +850,19 @@ func (paragraph *Paragraph) String() string {
 		if paragraph.StartsNewPage == "Yes" {
 			src = append(src, "===\n\n")
 		}
-		for i, text := range paragraph.Text {
-			s := text.String()
+		if len(paragraph.Text) > 0 {
+			// Final Draft starts a new <Text> run wherever the style
+			// changes, so "The ", "Narrator" (styled) and " (V.O.)" are one
+			// line of the script, not three (scripttool issue #3).
+			runs := []string{}
+			for _, text := range paragraph.Text {
+				runs = append(runs, text.String())
+			}
+			s := strings.Join(runs, "")
 			switch paragraph.Type {
 			case SceneHeadingType:
 				s = strings.ToUpper(s)
-				if paragraph.Number != "" && i == len(paragraph.Text)-1 {
+				if paragraph.Number != "" {
 					// Final Draft's Number attribute is Fountain's #12A#.
 					s += " #" + paragraph.Number + "#"
 				}

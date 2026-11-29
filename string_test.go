@@ -98,6 +98,52 @@ func TestParagraphString(t *testing.T) {
 	}
 }
 
+/** TestParagraphRunsMakeOneLine: Final Draft starts a new <Text> run wherever
+ * the style changes, and the runs of one paragraph are one line of the script
+ * (rsdoiel/scripttool#3). The Type's rules apply to the joined line once.
+ */
+func TestParagraphRunsMakeOneLine(t *testing.T) {
+	runs := func(typ string, texts ...*Text) *Paragraph {
+		return &Paragraph{Type: typ, Text: texts}
+	}
+	numbered := runs(SceneHeadingType, &Text{InnerText: "int. "}, &Text{Style: BoldStyle, InnerText: "kitchen"})
+	numbered.Number = "7"
+	centered := runs(ActionType, &Text{InnerText: "THE "}, &Text{Style: UnderlineStyle, InnerText: "END"})
+	centered.Alignment = CenterAlignment
+	cases := []struct {
+		name string
+		p    *Paragraph
+		want string
+	}{
+		{"character from issue #3", runs(CharacterType, &Text{InnerText: "The "}, &Text{AdornmentStyle: "-1", InnerText: "Narrator"}, &Text{InnerText: " (V.O.)"}), "THE NARRATOR (V.O.)\n"},
+		{"action with a styled word", runs(ActionType, &Text{InnerText: "She "}, &Text{Style: ItalicStyle, InnerText: "runs"}, &Text{InnerText: "."}), "She *runs*.\n\n"},
+		{"one run per word", runs(DialogueType, &Text{InnerText: "Καλη"}, &Text{InnerText: " "}, &Text{InnerText: "μέρα."}), "Καλη μέρα.\n\n"},
+		{"parenthetical split", runs(ParentheticalType, &Text{InnerText: "(soft"}, &Text{InnerText: "ly)"}), "(softly)\n"},
+		{"parenthetical split, unwrapped", runs(ParentheticalType, &Text{InnerText: "soft"}, &Text{InnerText: "ly"}), "(softly)\n"},
+		{"number once, after the last run", numbered, "INT. **KITCHEN** #7#\n\n"},
+		{"centered once", centered, ">THE _END_<\n\n"},
+		{"singing marker once", runs(SingingType, &Text{InnerText: "la "}, &Text{InnerText: "la"}), "~la la\n"},
+	}
+	for _, c := range cases {
+		if got := c.p.String(); got != c.want {
+			t.Errorf("%s: got %q, want %q", c.name, got, c.want)
+		}
+	}
+	fountainDoc, err := fountain.Parse([]byte("INT. ROOM - DAY\n\n" + cases[0].p.String() + "Our story starts...\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	names := []string{}
+	for _, elem := range fountainDoc.Elements {
+		if elem.Type == fountain.CharacterType {
+			names = append(names, elem.Content)
+		}
+	}
+	if len(names) != 1 || names[0] != "THE NARRATOR (V.O.)" {
+		t.Errorf("fountain should read one character THE NARRATOR (V.O.), got %q", names)
+	}
+}
+
 /** TestStringOfNilAndEmptyParts checks that a missing part renders as nothing
  * and that a document with only one part renders that part.
  */

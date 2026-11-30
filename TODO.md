@@ -58,3 +58,40 @@ Found while writing tests (2026-11-18) by running `txt2fdx` on a script with eve
 - [ ] `fountain` (not fdx): content before the first scene heading is dropped by `fountain.Parse`, so a script with only action lines gives zero elements. Check whether that is intended before relying on `txt2fdx` for fragments.
 - [ ] `Paragraph.String` writes one line per `Text` run, so a paragraph whose words are split across runs (Final Draft does this wherever the style changes) comes out one run per line. Needs a real example file to see what Final Draft writes.
 
+## GitHub
+
+- [ ] issue #4 FromFountain writes blank lines as <Paragraph Type="Empty">
+          ### What happens
+
+      `FromFountain` writes every blank line between Fountain elements as a paragraph of type `Empty`:
+
+      ```xml
+      <Paragraph Type="Scene Heading">
+          <Text>INT. KITCHEN - DAY</Text>
+      </Paragraph>
+      <Paragraph Type="Empty">
+          <Text></Text>
+      </Paragraph>
+      <Paragraph Type="Action">
+          <Text>Anna waits.</Text>
+      </Paragraph>
+      ```
+
+      Final Draft has no `Empty` paragraph type. It spaces elements from `ElementSettings` (`SpaceBefore`), and none of the Final Draft files in `testdata/` contain an `Empty` paragraph. A 94-page script converted with scripttool's `fadein2fdx` (FadeIn → OSF → Fountain → FDX) gets 1,458 of them, one after almost every element.
+
+      These paragraphs also break the way back. `String()` renders each one as an extra blank line, so Fountain read from the FDX misreads its own text. For the example below, `fountain.Parse(doc.String())` gives Character/Dialogue for `Anna waits.` and `Rain.`.
+
+          ### Reproduce
+
+      ```go
+      screenplay, _ := fountain.Parse([]byte("INT. KITCHEN - DAY\n\nAnna waits.\n\nANNA\n(quietly)\nHello.\n\nEXT. ROAD - NIGHT\n\nRain.\n"))
+      doc := fdx.NewFinalDraft()
+      doc.FromFountain(screenplay)
+      // paragraph types: Scene Heading, Empty, Action, Empty, Character, Parenthetical, Dialogue, Empty, Scene Heading, Empty, Action
+      ```
+
+          ### Expected
+
+      Scene Heading, Action, Character, Parenthetical, Dialogue, Scene Heading, Action.
+
+      A fix follows as a PR.

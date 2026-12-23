@@ -23,6 +23,9 @@ import (
 	"encoding/xml"
 	"os"
 	"strings"
+
+	// My Packages
+	"github.com/rsdoiel/fountain"
 )
 
 /** The constants name the strings Final Draft writes: DocString is the XML
@@ -862,6 +865,9 @@ func (paragraph *Paragraph) String() string {
 			switch paragraph.Type {
 			case SceneHeadingType:
 				s = strings.ToUpper(s)
+				if !fountain.IsSceneHeading(s) {
+					s = "." + s
+				}
 				if paragraph.Number != "" {
 					// Final Draft's Number attribute is Fountain's #12A#.
 					s += " #" + paragraph.Number + "#"
@@ -870,8 +876,15 @@ func (paragraph *Paragraph) String() string {
 				s = strings.ToUpper(s)
 			case TransitionType:
 				s = strings.ToUpper(s)
+				if !strings.HasSuffix(s, "TO:") {
+					s = "> " + s
+				}
+			case ActionType:
+				if paragraph.Alignment != CenterAlignment && needsForcedAction(s) {
+					s = "!" + s
+				}
 			case SingingType:
-				s = "~" + s
+				s = eachLine(s, "~", "")
 			case ParentheticalType:
 				if strings.HasPrefix(s, "(") == false &&
 					strings.HasSuffix(s, ")") == false {
@@ -881,7 +894,7 @@ func (paragraph *Paragraph) String() string {
 			if len(s) > 0 {
 				switch paragraph.Alignment {
 				case CenterAlignment:
-					s = ">" + s + "<"
+					s = eachLine(s, ">", "<")
 				}
 			}
 			src = append(src, s, "\n")
@@ -917,6 +930,26 @@ func (paragraph *Paragraph) String() string {
 	return ""
 }
 
+// needsForcedAction reports whether Action text would be read back from
+// Fountain as something else: a heading, a transition or an all capitals
+// line such as a character name.
+func needsForcedAction(s string) bool {
+	line, _, _ := strings.Cut(strings.TrimSpace(s), "\n")
+	if fountain.IsSceneHeading(line) {
+		return true
+	}
+	return line == strings.ToUpper(line) && line != strings.ToLower(line)
+}
+
+// eachLine puts prefix and suffix around every line of s.
+func eachLine(s, prefix, suffix string) string {
+	lines := strings.Split(s, "\n")
+	for i, line := range lines {
+		lines[i] = prefix + line + suffix
+	}
+	return strings.Join(lines, "\n")
+}
+
 /** String (of Content) returns all the paragraphs as Fountain text. A nil or empty Content returns "".
  *
  * Returns:
@@ -930,6 +963,14 @@ func (c *Content) String() string {
 		src := []string{}
 		for _, p := range c.Paragraph {
 			s := p.String()
+			// Fountain reads a character, transition or heading only after
+			// a blank line, which not every paragraph type ends with.
+			switch p.Type {
+			case CharacterType, TransitionType, SceneHeadingType:
+				if n := len(src); n > 0 && !strings.HasSuffix(src[n-1], "\n\n") {
+					src = append(src, "\n")
+				}
+			}
 			src = append(src, s)
 		}
 		return strings.Join(src, "")

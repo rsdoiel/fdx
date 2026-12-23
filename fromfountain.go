@@ -44,7 +44,7 @@ func StringToTextArray(s string) []*Text {
 	return a
 }
 
-/** FromFountain fills the document from a parsed Fountain screenplay: the title page fields become title page paragraphs, and every element becomes a Paragraph of the element's type. A scene heading's scene number (#12A#) is moved from the text into the Paragraph's Number attribute.
+/** FromFountain fills the document from a parsed Fountain screenplay: the title page fields become title page paragraphs, and every element except blank lines becomes a Paragraph of the element's type, without Fountain's forcing markers. A lyric is a Singing paragraph, and centered text is an Action paragraph aligned to the center. A scene heading's scene number (#12A#) is moved from the text into the Paragraph's Number attribute.
  *
  * Parameters:
  *   screenplay (*fountain.Fountain) — a parsed Fountain screenplay
@@ -132,14 +132,22 @@ func (document *FinalDraft) FromFountain(screenplay *fountain.Fountain) {
 				continue
 			}
 			text := new(Text)
-			text.InnerText = elem.Content
+			text.InnerText = elem.PlainContent()
 			paragraph := new(Paragraph)
-			paragraph.Type = elem.TypeName()
+			switch elem.Type {
+			case fountain.LyricType:
+				paragraph.Type = SingingType
+			case fountain.CenterAlignment:
+				paragraph.Type = ActionType
+				paragraph.Alignment = CenterAlignment
+			default:
+				paragraph.Type = elem.TypeName()
+			}
 			if elem.Type == fountain.SceneHeadingType && elem.SceneNumber != "" {
 				// Final Draft keeps a scene number in the Number attribute,
 				// not in the heading's text.
 				paragraph.Number = elem.SceneNumber
-				text.InnerText = strings.TrimSpace(strings.TrimSuffix(strings.TrimSpace(elem.Content), "#"+elem.SceneNumber+"#"))
+				text.InnerText = strings.TrimSpace(strings.TrimSuffix(strings.TrimSpace(text.InnerText), "#"+elem.SceneNumber+"#"))
 			}
 			paragraph.Text = append(paragraph.Text, text)
 			document.Content.Paragraph = append(document.Content.Paragraph, paragraph)

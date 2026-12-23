@@ -167,7 +167,7 @@ func TestStringOfNilAndEmptyParts(t *testing.T) {
 	if got := (&FinalDraft{Content: body}).String(); got != "Hi.\n\n" {
 		t.Errorf("content only: got %q", got)
 	}
-	if got := (&FinalDraft{TitlePage: &TitlePage{Content: body}}).String(); got != "Hi.\n\n\n" {
+	if got := (&FinalDraft{TitlePage: &TitlePage{Content: body}}).String(); got != "Title: Hi.\n\n" {
 		t.Errorf("title page only: got %q", got)
 	}
 }

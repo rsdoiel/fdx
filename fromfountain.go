@@ -109,6 +109,12 @@ func (document *FinalDraft) FromFountain(screenplay *fountain.Fountain) {
 				text.InnerText = elem.Content
 				paragraph.Text = append(paragraph.Text, text)
 				document.TitlePage.Content.Paragraph = append(document.TitlePage.Content.Paragraph, paragraph)
+			case "notes":
+				for _, line := range strings.Split(elem.Content, "\n") {
+					paragraph := new(Paragraph)
+					paragraph.Text = StringToTextArray(line)
+					document.TitlePage.Content.Paragraph = append(document.TitlePage.Content.Paragraph, paragraph)
+				}
 			case "story by":
 				paragraph := new(Paragraph)
 				text := new(Text)

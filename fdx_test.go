@@ -208,13 +208,13 @@ func TestToString(t *testing.T) {
 	titlePage := new(TitlePage)
 	titlePage.Content = content
 	result = titlePage.String()
-	if expected != result {
+	if "Title: "+expected != result {
 		t.Errorf("expected %q, got %q for %T", expected, result, titlePage)
 	}
 	doc := new(FinalDraft)
 	doc.TitlePage = titlePage
 	doc.Content = content
-	expected = fmt.Sprintf("%s\n%s", expected, expected)
+	expected = fmt.Sprintf("Title: %s\n%s", expected, expected)
 	result = doc.String()
 	if expected != result {
 		t.Errorf("expected %q, got %q for %T", expected, result, doc)

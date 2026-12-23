@@ -978,20 +978,40 @@ func (c *Content) String() string {
 	return ""
 }
 
-/** String (of TitlePage) returns the title page content as plain Fountain text, without title page fields. A nil TitlePage returns "".
+/** String (of TitlePage) returns the title page as a Fountain title page. FDX does not record what each paragraph is, so the first one with text is written as Title and the rest, one line each, under Notes. A nil or blank TitlePage returns "".
  *
  * Returns:
- *   string — the title page as text
+ *   string — the "Key: value" lines, ending with a newline
  *
  * Example:
- *   fmt.Print(doc.TitlePage.String())
+ *   fmt.Print(doc.TitlePage.String()) // "Title: Big Fish\nNotes:\n\tWritten by\n"
  */
 func (tp *TitlePage) String() string {
-	if tp != nil && tp.Content != nil {
-		// Move through Title Page content and render the plain text.
-		return tp.Content.String()
+	if tp == nil || tp.Content == nil {
+		return ""
 	}
-	return ""
+	var values []string
+	for _, paragraph := range tp.Content.Paragraph {
+		runs := []string{}
+		for _, text := range paragraph.Text {
+			runs = append(runs, text.String())
+		}
+		if value := strings.TrimSpace(strings.Join(runs, "")); value != "" {
+			values = append(values, value)
+		}
+	}
+	if len(values) == 0 {
+		return ""
+	}
+	field := func(name, content string) string {
+		element := &fountain.Element{Type: fountain.TitlePageType, Name: name, Content: content}
+		return element.String() + "\n"
+	}
+	s := field("Title", values[0])
+	if len(values) > 1 {
+		s += field("Notes", strings.Join(values[1:], "\n"))
+	}
+	return s
 }
 
 /** String (of FinalDraft) returns the whole screenplay, title page then content, as Fountain text. This is what fdx2txt writes. A nil FinalDraft returns "".

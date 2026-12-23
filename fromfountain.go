@@ -125,6 +125,12 @@ func (document *FinalDraft) FromFountain(screenplay *fountain.Fountain) {
 			document.Content = new(Content)
 		}
 		for _, elem := range screenplay.Elements {
+			// The blank lines between Fountain elements are not
+			// paragraphs: Final Draft has no "Empty" type and spaces
+			// elements itself (ElementSettings SpaceBefore).
+			if elem.Type == fountain.EmptyType {
+				continue
+			}
 			text := new(Text)
 			text.InnerText = elem.Content
 			paragraph := new(Paragraph)

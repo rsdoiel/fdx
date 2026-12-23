@@ -2,8 +2,8 @@
 title: fdx2txt
 section: 1
 header: user manual
-footer: version 1.0.6 9c7595a
-date: 2026-11-28
+footer: version 1.0.7 b487274
+date: 2026-12-23
 author: R. S. Doiel
 ---
 
@@ -18,6 +18,7 @@ fdx2txt [OPTIONS] [INPUT_FILENAME [OUTPUT_FILENAME]]
 # DESCRIPTION
 
 fdx2txt reads an fdx (Final Draft XML) file and writes the screenplay as plain text suitable for reading on the console.
+The text is Fountain markup. The first title page paragraph is written as Title: and the rest under Notes:, and forcing markers such as ! and > are added where the text would otherwise be read as something else.
 
 # OPTIONS
 

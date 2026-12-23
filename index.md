@@ -17,6 +17,9 @@ xml, _ := out.ToXML()                  // an FDX document
 ```
 
 - **Scene numbers.** A Fountain heading that ends in a number between hashes, `INT. KITCHEN - DAY #12A#`, becomes a Scene Heading whose `Number` attribute is "12A", and the heading text no longer holds the marker. Going the other way, a `Number` on a Scene Heading is written back as `#12A#`.
+- **Forcing markers.** Fountain's `!`, `@`, `~`, `.` and `>` are left out of the FDX text, and added back to the plain text where it needs them.
+- **Lyrics and centered text.** A lyric becomes a Singing paragraph, and `> text <` an Action paragraph aligned to the center.
+- **Title page.** The plain text form writes the first title page paragraph as `Title:` and the rest under `Notes:`.
 - **Boneyards.** A Fountain boneyard (`/* ... */`) becomes an ordinary paragraph, so it shows and prints in Final Draft.
 
 ## The programs
@@ -39,7 +42,7 @@ go get github.com/rsdoiel/fdx
 
 ## Build and test
 
-You need Go 1.27.4 or later. Pandoc and GNU Make are only needed for the man pages and the website, and `cmt` (CMTools) only to regenerate `version.go`, `about.md` and `CITATION.cff` from `codemeta.json`.
+You need Go 1.27.5 or later. Pandoc and GNU Make are only needed for the man pages and the website, and `cmt` (CMTools) only to regenerate `version.go`, `about.md` and `CITATION.cff` from `codemeta.json`.
 
 ```shell
 make          # build the programs into bin/ and the man pages into man/

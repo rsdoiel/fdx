@@ -22,15 +22,41 @@
 <h1 id="changes">Changes</h1>
 <p>Reconstructed for v1.0.3 and v1.0.4 from the tags and the git
 history; maintained going forward.</p>
-<h2 id="v1.0.6-2026-11-28">v1.0.6 — 2026-11-28</h2>
+<h2 id="v1.0.7-2026-12-23">v1.0.7 — 2026-12-23</h2>
+<p>Several of these change what the programs write.</p>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><code>FromFountain</code> no longer writes the blank lines between
+elements as <code>Empty</code> paragraphs, a type Final Draft does not
+have (issue #4, pull request #5, from Dimitris Apostolou).</li>
+<li><code>FromFountain</code> removes Fountain’s forcing markers from
+the text. Lyrics are <code>Singing</code> paragraphs, and centered
+<code>&gt; text &lt;</code> is an <code>Action</code> paragraph aligned
+to the center.</li>
+<li>The title page is written as plain text with Fountain keys: the
+first paragraph as <code>Title:</code> and the rest under
+<code>Notes:</code>. It was bare text, which reads back as action.
+<code>FromFountain</code> keeps <code>Notes:</code>.</li>
+<li>The plain text form adds <code>.</code>, <code>!</code> or
+<code>&gt;</code> where a heading, action or transition would otherwise
+be read as something else, and puts a blank line before a character,
+transition or heading.</li>
+</ul>
 <h3 id="changed">Changed</h3>
+<ul>
+<li>Requires fountain v1.0.6, which reads the title page, scene headings
+and dialogue differently; see its change log.</li>
+<li>Go 1.27.5 is the minimum version (was 1.27.4).</li>
+</ul>
+<h2 id="v1.0.6-2026-11-28">v1.0.6 — 2026-11-28</h2>
+<h3 id="changed-1">Changed</h3>
 <ul>
 <li><strong>The documentation website is published for the Markdown
 web</strong>, as opml, cmarkfind and cmarkbrowser are.
 <code>website.mak</code> lists the pages by name
 (<code>PAGE_ORDER</code>) and builds an HTML page beside each Markdown
 page with a
-<code>&lt;link rel="alternate" type="text/markdown"&gt;</code> to its
+<code>&lt;link rel="alternate"   type="text/markdown"&gt;</code> to its
 Markdown, <code>index.md</code> (a copy of <code>README.md</code>, the
 page a BonBon browser asks for) and <code>/.well-known/toc.opml</code>,
 written by the new <code>toc.bash</code>; <code>.nojekyll</code> keeps
@@ -73,7 +99,7 @@ stand-in <code>gh</code>. <code>release.ps1</code> has not been run:
 there is no PowerShell on harvey.</li>
 </ul>
 <h2 id="v1.0.5-2026-11-18">v1.0.5 — 2026-11-18</h2>
-<h3 id="changed-1">Changed</h3>
+<h3 id="changed-2">Changed</h3>
 <ul>
 <li><strong>The licence is the GNU Affero General Public License,
 version 3 or (at your option) any later version, throughout.</strong>

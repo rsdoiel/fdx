@@ -1,5 +1,5 @@
-github.com/rsdoiel/fountain v1.0.5 h1:vkCkaYB+fl2+aH+JzdlXm63cFHa+GbtlvzcHaja9oPU=
-github.com/rsdoiel/fountain v1.0.5/go.mod h1:qkYUtDgmynNKV2VBbeLOBurXM7JfnqRuZ3rqTW9jScA=
+github.com/rsdoiel/fountain v1.0.6 h1:uJISa/cILdX22XgQbbCTRTBBM6MjWizwkVNHcDTs/Jw=
+github.com/rsdoiel/fountain v1.0.6/go.mod h1:1YNGvrLm9KD6GaogXsoKWdB7Dl9cO8CmT61wkErId4I=
 gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405 h1:yhCVgyC4o1eVCa2tZl7eS0r+SDo693bJlVdllGtEeKM=
 gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405/go.mod h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0=
 gopkg.in/yaml.v3 v3.0.1 h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=

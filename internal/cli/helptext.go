@@ -27,6 +27,7 @@ author: R. S. Doiel
 # DESCRIPTION
 
 {app_name} reads an fdx (Final Draft XML) file and writes the screenplay as plain text suitable for reading on the console.
+The text is Fountain markup. The first title page paragraph is written as Title: and the rest under Notes:, and forcing markers such as ! and > are added where the text would otherwise be read as something else.
 
 # OPTIONS
 
@@ -115,6 +116,7 @@ author: R. S. Doiel
 
 {app_name} reads a screenplay in plain text, in Fountain markup, and writes an fdx (Final Draft XML) file.
 A scene heading ending in a number between hash marks, such as #12A#, becomes a Scene Heading with that number.
+Blank lines do not become paragraphs, and Fountain's forcing markers are not part of the text. Lyrics become Singing paragraphs, and centered text becomes a centered Action paragraph.
 
 # OPTIONS
 

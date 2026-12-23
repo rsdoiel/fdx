@@ -2,6 +2,22 @@
 
 Reconstructed for v1.0.3 and v1.0.4 from the tags and the git history; maintained going forward.
 
+## v1.0.7 — 2026-12-23
+
+Several of these change what the programs write.
+
+### Fixed
+
+- `FromFountain` no longer writes the blank lines between elements as `Empty` paragraphs, a type Final Draft does not have (issue #4, pull request #5, from Dimitris Apostolou).
+- `FromFountain` removes Fountain's forcing markers from the text. Lyrics are `Singing` paragraphs, and centered `> text <` is an `Action` paragraph aligned to the center.
+- The title page is written as plain text with Fountain keys: the first paragraph as `Title:` and the rest under `Notes:`. It was bare text, which reads back as action. `FromFountain` keeps `Notes:`.
+- The plain text form adds `.`, `!` or `>` where a heading, action or transition would otherwise be read as something else, and puts a blank line before a character, transition or heading.
+
+### Changed
+
+- Requires fountain v1.0.6, which reads the title page, scene headings and dialogue differently; see its change log.
+- Go 1.27.5 is the minimum version (was 1.27.4).
+
 ## v1.0.6 — 2026-11-28
 
 ### Changed

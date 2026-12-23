@@ -29,7 +29,9 @@ file</p>
 <p>txt2fdx reads a screenplay in plain text, in Fountain markup, and
 writes an fdx (Final Draft XML) file. A scene heading ending in a number
 between hash marks, such as #12A#, becomes a Scene Heading with that
-number.</p>
+number. Blank lines do not become paragraphs, and Fountain’s forcing
+markers are not part of the text. Lyrics become Singing paragraphs, and
+centered text becomes a centered Action paragraph.</p>
 <h1 id="options">OPTIONS</h1>
 <dl>
 <dt>-h, -help</dt>

@@ -14,26 +14,26 @@ maintainer:
     id: https://orcid.org/0000-0003-0900-6903
 
 repository_code: https://github.com/rsdoiel/fdx
-version: 1.0.6
+version: 1.0.7
 license_url: https://www.gnu.org/licenses/agpl-3.0.txt
 
 programming_language:
-  - Go >= 1.27.4
+  - Go >= 1.27.5
 
 keywords:
   - GitHub
   - text markup
   - screen play
 
-date_released: 2026-11-28
+date_released: 2026-12-23
 ---
 
 About this software
 ===================
 
-## fdx 1.0.6
+## fdx 1.0.7
 
-A maintenance and bug-fix release; the package API is unchanged. Paragraph.String joins a paragraph's text runs into one line, so a Final Draft file that carries one run per word (or one per style change) no longer reads back as broken characters and dialogue in Fountain (pull request #3). release.bash and release.ps1 resume an interrupted draft release (workspace DR-0013). The documentation website is published for the Markdown web: index.md, /.well-known/toc.opml and a Markdown alternate link on each page. The help text of fdx2txt and txt2fdx starts with YAML front matter. Go 1.27.4 is the minimum version.
+Conversion fixes between Fountain and Final Draft, some of which change what is written. FromFountain no longer writes blank lines as Empty paragraphs, removes Fountain's forcing markers, writes lyrics as Singing and centered text as a centered Action paragraph, and keeps Notes on the title page. The plain text form writes the title page with Fountain keys, so it is not read back as action, and adds forcing markers where the text needs them. Requires fountain 1.0.6, which reads some scripts differently. Go 1.27.5 is the minimum version.
 
 ## Authors
 
@@ -55,15 +55,15 @@ A Go package and command line programs for working with fdx XML files used by Sc
 
 ## Programming languages
 
-- Go >= 1.27.4
+- Go >= 1.27.5
 
 
 
 
 ## Software Requirements
 
-- Go >= 1.27.4
-- github.com/rsdoiel/fountain >= 1.0.5
+- Go >= 1.27.5
+- github.com/rsdoiel/fountain >= 1.0.6
 - gopkg.in/yaml.v3 >= 3.0.1
 
 

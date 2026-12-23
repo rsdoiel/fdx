@@ -6,20 +6,20 @@
   "codeRepository": "https://github.com/rsdoiel/fdx",
   "issueTracker": "https://github.com/rsdoiel/fdx/issues",
   "license": "https://www.gnu.org/licenses/agpl-3.0.txt",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "developmentStatus": "active",
-  "releaseNotes": "A maintenance and bug-fix release; the package API is unchanged. Paragraph.String joins a paragraph's text runs into one line, so a Final Draft file that carries one run per word (or one per style change) no longer reads back as broken characters and dialogue in Fountain (pull request #3). release.bash and release.ps1 resume an interrupted draft release (workspace DR-0013). The documentation website is published for the Markdown web: index.md, /.well-known/toc.opml and a Markdown alternate link on each page. The help text of fdx2txt and txt2fdx starts with YAML front matter. Go 1.27.4 is the minimum version.",
+  "releaseNotes": "Conversion fixes between Fountain and Final Draft, some of which change what is written. FromFountain no longer writes blank lines as Empty paragraphs, removes Fountain's forcing markers, writes lyrics as Singing and centered text as a centered Action paragraph, and keeps Notes on the title page. The plain text form writes the title page with Fountain keys, so it is not read back as action, and adds forcing markers where the text needs them. Requires fountain 1.0.6, which reads some scripts differently. Go 1.27.5 is the minimum version.",
   "dateCreated": "2017-12-07",
-  "dateModified": "2026-11-28",
-  "datePublished": "2026-11-28",
+  "dateModified": "2026-12-23",
+  "datePublished": "2026-12-23",
   "copyrightYear": 2017,
   "copyrightHolder": "R. S. Doiel",
   "programmingLanguage": [
-    "Go >= 1.27.4"
+    "Go >= 1.27.5"
   ],
   "softwareRequirements": [
-    "Go >= 1.27.4",
-    "github.com/rsdoiel/fountain >= 1.0.5",
+    "Go >= 1.27.5",
+    "github.com/rsdoiel/fountain >= 1.0.6",
     "gopkg.in/yaml.v3 >= 3.0.1"
   ],
   "softwareSuggestions": [

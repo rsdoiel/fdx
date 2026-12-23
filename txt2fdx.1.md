@@ -2,8 +2,8 @@
 title: txt2fdx
 section: 1
 header: user manual
-footer: version 1.0.6 9c7595a
-date: 2026-11-28
+footer: version 1.0.7 b487274
+date: 2026-12-23
 author: R. S. Doiel
 ---
 
@@ -19,6 +19,7 @@ txt2fdx [OPTIONS] [INPUT_FILENAME [OUTPUT_FILENAME]]
 
 txt2fdx reads a screenplay in plain text, in Fountain markup, and writes an fdx (Final Draft XML) file.
 A scene heading ending in a number between hash marks, such as #12A#, becomes a Scene Heading with that number.
+Blank lines do not become paragraphs, and Fountain's forcing markers are not part of the text. Lyrics become Singing paragraphs, and centered text becomes a centered Action paragraph.
 
 # OPTIONS
 

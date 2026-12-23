@@ -53,6 +53,8 @@ To match the workspace standard (knowledge and opml are the models; Go 1.27.3 ac
 
 - [ ] Release **fountain** 1.0.6 first, then require it in go.mod: this code uses `IsSceneHeading` and `PlainContent` and does not build against 1.0.5.
 
+- [ ] `TitlePage.String` writes bare text with no `Key:` lines, so fountain 1.0.6 reads it back as action (before, it read as an unnamed title page). Write Fountain keys, or leave the title page out, in `fdx2txt` and **scripttool** `fdx2fountain`.
+
 ## Open questions that need Final Draft (or a bug report with an example file)
 
 Found while writing tests (2026-11-18) by running `txt2fdx` on a script with every Fountain element type. Not tested as correct, because nothing here says what Final Draft does with them; the tests in `string_test.go` pin only what the code plainly intends.
